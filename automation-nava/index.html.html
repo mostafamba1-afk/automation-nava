@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معماری هوشمندسازی و اتوماسیون فرآیندهای سازمانی | مصطفی نوائیان</title>
+<meta name="description" content="راهنمای جامع پیاده‌سازی اتوماسیون هوشمند و هوش مصنوعی در سازمان‌ها - طراحی و اجرا توسط مصطفی نوائیان">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-dark: #0f172a;
+    --bg-dark-card: #1e293b;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --accent: #0ea5e9;
+    --emerald: #10b981;
+    --emerald-soft: #ecfdf5;
+    --amber: #f59e0b;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-light: #94a3b8;
+    --border: #e2e8f0;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.07);
+    --shadow-lg: 0 20px 45px rgba(37, 99, 235, 0.12);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.8;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Header & Responsive Non-Hamburger Navigation */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--text-main);
+  }
+
+  .brand-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 4px 0;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-links a {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 7px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+
+  .nav-links a:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .nav-cta {
+    background: var(--primary);
+    color: #fff !important;
+    padding: 8px 16px !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    white-space: nowrap;
+  }
+
+  .nav-cta:hover {
+    background: var(--primary-dark) !important;
+    transform: translateY(-1px);
+  }
+
+  /* Hero Section with Top CTA */
+  .hero {
+    padding: 56px 0 48px;
+    background: radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.08), transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(14, 165, 233, 0.08), transparent 45%);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 36px;
+    align-items: center;
+  }
+
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid rgba(37, 99, 235, 0.18);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: pulse-green 2s infinite;
+  }
+
+  @keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  }
+
+  .hero h1 {
+    font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+    font-weight: 900;
+    line-height: 1.35;
+    color: var(--text-main);
+    margin-bottom: 16px;
+  }
+
+  .hero h1 span {
+    color: var(--primary);
+  }
+
+  .hero p {
+    font-size: 1.03rem;
+    color: var(--text-muted);
+    margin-bottom: 26px;
+    max-width: 600px;
+  }
+
+  /* Top CTA Box */
+  .cta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    padding: 13px 22px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.25s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(37, 99, 235, 0.28);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #fff;
+    color: var(--text-main);
+    border: 1.5px solid var(--border);
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.25s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  /* Hero Visual Widget */
+  .hero-widget {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: var(--shadow-md);
+    position: relative;
+  }
+
+  .widget-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .widget-title {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .widget-status {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--emerald);
+    background: var(--emerald-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  /* SVG Animations */
+  .flow-line {
+    stroke-dasharray: 8 6;
+    animation: dashFlow 1.4s linear infinite;
+  }
+
+  @keyframes dashFlow {
+    to { stroke-dashoffset: -28; }
+  }
+
+  .float-slow {
+    animation: floatY 3.2s ease-in-out infinite;
+  }
+
+  .float-delay {
+    animation: floatY 3.2s ease-in-out 1.2s infinite;
+  }
+
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .spin-slow {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: spinGear 9s linear infinite;
+  }
+
+  @keyframes spinGear {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Section General */
+  section {
+    padding: 56px 0;
+  }
+
+  .section-head {
+    text-align: center;
+    max-width: 740px;
+    margin: 0 auto 40px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.45rem, 2.6vw, 2rem);
+    font-weight: 900;
+    color: var(--text-main);
+    margin-bottom: 12px;
+  }
+
+  .section-head p {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+  }
+
+  /* 3-Step Architecture Cards */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .step-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .step-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .step-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    width: fit-content;
+  }
+
+  .step-1 .step-number { background: var(--primary-soft); color: var(--primary); }
+  .step-2 .step-number { background: var(--purple-soft); color: var(--purple); }
+  .step-3 .step-number { background: var(--emerald-soft); color: var(--emerald); }
+
+  .step-card h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .step-card p {
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  .anim-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .anim-box svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+
+  .chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .chip {
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: #f1f5f9;
+    color: var(--text-muted);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  /* Use Cases / Practical Scenarios */
+  .scenarios-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .scenario-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 28px;
+    align-items: center;
+  }
+
+  .scenario-content {
+    min-width: 0;
+  }
+
+  .scenario-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .badge-blue { background: var(--primary-soft); color: var(--primary); }
+  .badge-emerald { background: var(--emerald-soft); color: var(--emerald); }
+  .badge-amber { background: var(--amber-soft); color: #b45309; }
+  .badge-purple { background: var(--purple-soft); color: var(--purple); }
+
+  .scenario-content h3 {
+    font-size: 1.26rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .scenario-content p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .mini-flow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px;
+  }
+
+  .mini-flow-item {
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    min-width: 0;
+  }
+
+  .mini-flow-item strong {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+
+  .mini-flow-item span {
+    font-size: 0.82rem;
+    color: var(--text-main);
+    font-weight: 600;
+    line-height: 1.5;
+    display: block;
+  }
+
+  /* Separate Dashboards Showcase */
+  .dashboard-section {
+    background: var(--bg-dark);
+    color: #fff;
+    border-radius: 28px;
+    padding: 48px 32px;
+    margin: 20px auto;
+  }
+
+  .dashboard-section .section-head h2 {
+    color: #fff;
+  }
+
+  .dashboard-section .section-head p {
+    color: var(--text-light);
+  }
+
+  .dashboards-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .dashboard-panel {
+    background: rgba(30, 41, 59, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 22px;
+    padding: 26px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.22);
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .panel-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .panel-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+
+  .panel-blue .panel-num { background: rgba(37, 99, 235, 0.25); color: #60a5fa; border: 1px solid rgba(96, 165, 250, 0.35); }
+  .panel-emerald .panel-num { background: rgba(16, 185, 129, 0.22); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.35); }
+  .panel-purple .panel-num { background: rgba(139, 92, 246, 0.24); color: #c4b5fd; border: 1px solid rgba(196, 181, 253, 0.35); }
+
+  .panel-header h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .panel-header small {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--text-light);
+    font-weight: 400;
+  }
+
+  .panel-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .panel-blue .panel-badge { background: rgba(56, 189, 248, 0.14); color: #38bdf8; }
+  .panel-emerald .panel-badge { background: rgba(16, 185, 129, 0.14); color: #34d399; }
+  .panel-purple .panel-badge { background: rgba(167, 139, 250, 0.14); color: #c4b5fd; }
+
+  .dash-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .kpi-widget {
+    background: var(--bg-dark-card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 18px;
+  }
+
+  .kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 0.84rem;
+    color: var(--text-light);
+  }
+
+  .kpi-trend {
+    background: rgba(16, 185, 129, 0.16);
+    color: #34d399;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .kpi-value {
+    font-size: 1.42rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .kpi-sub {
+    font-size: 0.79rem;
+    color: var(--text-light);
+  }
+
+  .dash-visual-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 18px;
+  }
+
+  .chart-widget, .live-feed-widget {
+    background: var(--bg-dark-card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 20px;
+  }
+
+  .widget-caption {
+    font-size: 0.92rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .bars-container {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 140px;
+    gap: 10px;
+    padding-top: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    justify-content: flex-end;
+  }
+
+  .bar-fill {
+    width: 100%;
+    max-width: 38px;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .fill-blue { background: linear-gradient(180deg, #38bdf8, #2563eb); }
+  .fill-emerald { background: linear-gradient(180deg, #34d399, #059669); }
+  .fill-purple { background: linear-gradient(180deg, #c4b5fd, #7c3aed); }
+
+  .bar-label {
+    font-size: 0.76rem;
+    color: var(--text-light);
+  }
+
+  .feed-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    font-size: 0.84rem;
+  }
+
+  .feed-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .feed-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  /* Benefits Widgets Grid (Debugged: Icon + Title Side-by-Side) */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .benefit-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .benefit-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .benefit-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .benefit-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .benefit-header h4 {
+    font-size: 1.06rem;
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.4;
+    color: var(--text-main);
+  }
+
+  .benefit-card p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Final Contact & CTA Card */
+  .final-cta {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb 55%, #0284c7);
+    color: #fff;
+    border-radius: 26px;
+    padding: 44px 32px;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta h2 {
+    font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+    font-weight: 900;
+    margin-bottom: 14px;
+  }
+
+  .final-cta p {
+    max-width: 660px;
+    margin: 0 auto 28px;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1rem;
+  }
+
+  .contact-widgets {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .contact-card {
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #fff;
+    transition: all 0.25s ease;
+    min-width: 250px;
+  }
+
+  .contact-card:hover {
+    background: #fff;
+    color: var(--text-main);
+    transform: translateY(-3px);
+  }
+
+  .contact-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-card:hover .contact-card-icon {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .contact-info {
+    text-align: right;
+  }
+
+  .contact-info small {
+    display: block;
+    font-size: 0.78rem;
+    opacity: 0.85;
+  }
+
+  .contact-info strong {
+    font-size: 1.05rem;
+    font-weight: 800;
+    direction: ltr;
+    display: inline-block;
+  }
+
+  footer {
+    text-align: center;
+    padding: 28px 20px 36px;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 960px) {
+    .hero-grid,
+    .scenario-card,
+    .dash-visual-row {
+      grid-template-columns: 1fr;
+    }
+
+    .steps-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .dash-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .nav-wrapper {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      padding: 10px 0;
+    }
+
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .nav-links {
+      width: 100%;
+      justify-content: flex-start;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+
+    .hero {
+      padding: 32px 0 36px;
+    }
+
+    .cta-bar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .scenario-card {
+      padding: 20px 16px;
+      gap: 20px;
+    }
+
+    .mini-flow {
+      grid-template-columns: 1fr;
+    }
+
+    .benefits-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .dashboard-section {
+      padding: 28px 16px;
+      border-radius: 20px;
+    }
+
+    .dashboard-panel {
+      padding: 18px 14px;
+    }
+
+    .final-cta {
+      padding: 32px 18px;
+    }
+
+    .contact-card {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Sticky Navigation without Hamburger Menu -->
+  <header>
+    <div class="container">
+      <div class="nav-wrapper">
+        <div class="brand-row" style="display:flex; align-items:center; justify-content:space-between; flex:1;">
+          <a href="#" class="brand">
+            <span class="brand-badge">م</span>
+            <span>معماری اتوماسیون هوشمند | مصطفی نوائیان</span>
+          </a>
+        </div>
+        <nav class="nav-links" aria-label="منوی دسترسی سریع">
+          <a href="#architecture">معماری ۳ مرحله‌ای</a>
+          <a href="#scenarios">ایده‌های سازمانی</a>
+          <a href="#dashboard">داشبورد و رابط کاربری</a>
+          <a href="#benefits">مزایای کلیدی</a>
+          <a href="#contact" class="nav-cta">مشاوره و همکاری</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section + Top Call To Action -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            <span>نسل جدید تحول دیجیتال و هوش مصنوعی سازمانی</span>
+          </div>
+          <h1>فرآیندهای سازمان خود را <span>هوشمند، یکپارچه و خودکار</span> کنید</h1>
+          <p>
+            در دنیای کسب‌وکار امروز، سرعت تصمیم‌گیری و دقت در اجرای فرآیندها مزیت رقابتی اصلی شماست. ما به سازمان‌ها کمک می‌کنیم تا بدون نیاز به تغییرات پیچیده در زیرساخت فعلی، اطلاعات پراکنده خود را از تمام کانال‌ها جمع‌آوری کرده، با هوش مصنوعی تحلیل کنند و خروجی‌های دقیق را در لحظه در اختیار مدیران و تیم‌ها قرار دهند.
+          </p>
+
+          <!-- Top CTA -->
+          <div class="cta-bar">
+            <a href="https://t.me/automation_nava" target="_blank" rel="noopener" class="btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              <span>گفتگوی مستقیم در تلگرام</span>
+            </a>
+            <a href="tel:09044851882" class="btn-secondary">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>تماس مستقیم: ۰۹۰۴۴۸۵۱۸۸۲</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Animated Loop Hero Widget -->
+        <div class="hero-widget">
+          <div class="widget-header">
+            <div class="widget-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.4"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>جریان زنده اطلاعات در سازمان هوشمند</span>
+            </div>
+            <span class="widget-status">فعال و ۲۴ ساعته</span>
+          </div>
+
+          <svg viewBox="0 0 460 250" width="100%" height="auto" role="img" aria-label="انیمیشن جریان اطلاعات از ورودی به پردازش و خروجی" style="direction:ltr;">
+            <defs>
+              <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 8 5 L 0 9 z" fill="#2563eb"/>
+              </marker>
+              <marker id="arrow-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 8 5 L 0 9 z" fill="#0ea5e9"/>
+              </marker>
+              <marker id="arrow-indigo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 8 5 L 0 9 z" fill="#6366f1"/>
+              </marker>
+              <marker id="arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 8 5 L 0 9 z" fill="#10b981"/>
+              </marker>
+            </defs>
+
+            <rect x="0" y="0" width="460" height="250" rx="14" fill="#f8fafc"/>
+
+            <text x="390" y="18" text-anchor="middle" font-family="Vazirmatn" font-size="9.5" font-weight="700" fill="#64748b">۱. ورود اطلاعات</text>
+            <text x="230" y="18" text-anchor="middle" font-family="Vazirmatn" font-size="9.5" font-weight="700" fill="#64748b">۲. پردازش</text>
+            <text x="72" y="18" text-anchor="middle" font-family="Vazirmatn" font-size="9.5" font-weight="700" fill="#64748b">۳. خروجی</text>
+
+            <path d="M 332 50 C 304 50, 304 114, 282 114" fill="none" stroke="#2563eb" stroke-width="2" class="flow-line" marker-end="url(#arrow-blue)"/>
+            <path d="M 332 128 L 282 128" fill="none" stroke="#0ea5e9" stroke-width="2" class="flow-line" marker-end="url(#arrow-cyan)"/>
+            <path d="M 332 206 C 304 206, 304 142, 282 142" fill="none" stroke="#6366f1" stroke-width="2" class="flow-line" marker-end="url(#arrow-indigo)"/>
+
+            <circle r="3.5" fill="#2563eb">
+              <animateMotion dur="2s" repeatCount="indefinite" path="M 332 50 C 304 50, 304 114, 282 114"/>
+            </circle>
+            <circle r="3.5" fill="#0ea5e9">
+              <animateMotion dur="1.8s" begin="0.4s" repeatCount="indefinite" path="M 332 128 L 282 128"/>
+            </circle>
+            <circle r="3.5" fill="#6366f1">
+              <animateMotion dur="2.1s" begin="0.8s" repeatCount="indefinite" path="M 332 206 C 304 206, 304 142, 282 142"/>
+            </circle>
+
+            <g class="float-slow">
+              <rect x="332" y="29" width="116" height="42" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+              <circle cx="435" cy="50" r="5" fill="#2563eb"/>
+              <text x="383" y="54" text-anchor="middle" font-family="Vazirmatn" font-size="11" font-weight="700" fill="#0f172a">وب‌سایت و فرم</text>
+            </g>
+
+            <g class="float-delay">
+              <rect x="332" y="107" width="116" height="42" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+              <circle cx="435" cy="128" r="5" fill="#0ea5e9"/>
+              <text x="383" y="132" text-anchor="middle" font-family="Vazirmatn" font-size="11" font-weight="700" fill="#0f172a">شبکه اجتماعی</text>
+            </g>
+
+            <g class="float-slow">
+              <rect x="332" y="185" width="116" height="42" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+              <circle cx="435" cy="206" r="5" fill="#6366f1"/>
+              <text x="383" y="210" text-anchor="middle" font-family="Vazirmatn" font-size="11" font-weight="700" fill="#0f172a">نرم‌افزار فروش</text>
+            </g>
+
+            <rect x="184" y="76" width="92" height="104" rx="18" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+            <g class="spin-slow">
+              <circle cx="230" cy="114" r="15" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="6 4"/>
+            </g>
+            <circle cx="230" cy="114" r="6" fill="#38bdf8"/>
+            <text x="230" y="148" text-anchor="middle" font-family="Vazirmatn" font-size="10.5" font-weight="800" fill="#ffffff">هسته پردازش</text>
+            <text x="230" y="163" text-anchor="middle" font-family="Vazirmatn" font-size="9.5" fill="#94a3b8">و هوش مصنوعی</text>
+
+            <path d="M 184 114 C 158 114, 158 50, 134 50" fill="none" stroke="#10b981" stroke-width="2" class="flow-line" marker-end="url(#arrow-green)"/>
+            <path d="M 184 128 L 134 128" fill="none" stroke="#10b981" stroke-width="2" class="flow-line" marker-end="url(#arrow-green)"/>
+            <path d="M 184 142 C 158 142, 158 206, 134 206" fill="none" stroke="#10b981" stroke-width="2" class="flow-line" marker-end="url(#arrow-green)"/>
+
+            <circle r="3.5" fill="#10b981">
+              <animateMotion dur="2s" begin="0.3s" repeatCount="indefinite" path="M 184 114 C 158 114, 158 50, 134 50"/>
+            </circle>
+            <circle r="3.5" fill="#10b981">
+              <animateMotion dur="1.8s" begin="0.7s" repeatCount="indefinite" path="M 184 128 L 134 128"/>
+            </circle>
+            <circle r="3.5" fill="#10b981">
+              <animateMotion dur="2.1s" begin="1.1s" repeatCount="indefinite" path="M 184 142 C 158 142, 158 206, 134 206"/>
+            </circle>
+
+            <g class="float-delay">
+              <rect x="12" y="29" width="118" height="42" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+              <text x="71" y="54" text-anchor="middle" font-family="Vazirmatn" font-size="11" font-weight="800" fill="#065f46">داشبورد مدیریت</text>
+            </g>
+
+            <g class="float-slow">
+              <rect x="12" y="107" width="118" height="42" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="71" y="132" text-anchor="middle" font-family="Vazirmatn" font-size="11" font-weight="800" fill="#1e40af">گزارش تلگرام</text>
+            </g>
+
+            <g class="float-delay">
+              <rect x="12" y="185" width="118" height="42" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+              <text x="71" y="210" text-anchor="middle" font-family="Vazirmatn" font-size="10.5" font-weight="800" fill="#5b21b6">رابط کاربری اختصاصی</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step Architecture Section -->
+  <section id="architecture">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">معماری استاندارد اتوماسیون</span>
+        <h2>هر سیستم هوشمند در سازمان شما بر پایه ۳ گام ساده کار می‌کند</h2>
+        <p>
+          برای هوشمندسازی نیازی به پیچیدگی نیست. هر فرآیند سازمانی—از فروش و بازاریابی گرفته تا پشتیبانی و گزارش‌گیری—در قالب یک چرخه شفاف سه مرحله‌ای طراحی می‌شود:
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card step-1">
+          <div>
+            <span class="step-number">گام اول • ورود اطلاعات</span>
+            <h3>جمع‌آوری خودکار داده‌ها از تمام مبادی</h3>
+            <p>
+              سیستم به صورت مستمر و بدون دخالت انسانی، اطلاعات جدید را از کانال‌های ارتباطی، شبکه‌های اجتماعی، وب‌سایت‌ها و نرم‌افزارهای داخلی شما دریافت می‌کند.
+            </p>
+          </div>
+          <div>
+            <div class="anim-box">
+              <svg viewBox="0 0 280 110" width="100%" height="110" style="direction:ltr;">
+                <rect x="195" y="12" width="72" height="24" rx="6" fill="#dbeafe"/>
+                <text x="231" y="28" text-anchor="middle" font-family="Vazirmatn" font-size="10" font-weight="700" fill="#1e40af">شبکه اجتماعی</text>
+
+                <rect x="195" y="43" width="72" height="24" rx="6" fill="#e0f2fe"/>
+                <text x="231" y="59" text-anchor="middle" font-family="Vazirmatn" font-size="10" font-weight="700" fill="#0369a1">وب و سایت</text>
+
+                <rect x="195" y="74" width="72" height="24" rx="6" fill="#e0e7ff"/>
+                <text x="231" y="90" text-anchor="middle" font-family="Vazirmatn" font-size="10" font-weight="700" fill="#3730a3">نرم‌افزارها</text>
+
+                <path d="M195 24 L 115 55" stroke="#2563eb" stroke-width="2" class="flow-line"/>
+                <path d="M195 55 L 115 55" stroke="#0ea5e9" stroke-width="2" class="flow-line"/>
+                <path d="M195 86 L 115 55" stroke="#4f46e5" stroke-width="2" class="flow-line"/>
+
+                <rect x="15" y="33" width="98" height="44" rx="10" fill="#2563eb"/>
+                <text x="64" y="59" text-anchor="middle" font-family="Vazirmatn" font-size="11" font-weight="800" fill="#fff">درگاه ورودی یکپارچه</text>
+              </svg>
+            </div>
+            <div class="chip-list">
+              <span class="chip">فرم‌های وب‌سایت</span>
+              <span class="chip">اینستاگرام و پیام‌رسان‌ها</span>
+              <span class="chip">فایل‌های اکسل و دیتابیس</span>
+              <span class="chip">استخراج داده از وب</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card step-2">
+          <div>
+            <span class="step-number">گام دوم • پردازش هوشمند</span>
+            <h3>تحلیل، دسته‌بندی و تصمیم‌سازی با هوش مصنوعی</h3>
+            <p>
+              داده‌های خام وارد موتور پردازش می‌شوند؛ در این مرحله اطلاعات پالایش، خلاصه‌سازی و تحلیل شده و بر اساس قوانین کسب‌وکار شما تصمیم‌گیری انجام می‌شود.
+            </p>
+          </div>
+          <div>
+            <div class="anim-box">
+              <svg viewBox="0 0 280 110" width="100%" height="110" style="direction:ltr;">
+                <circle cx="140" cy="55" r="36" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4" class="spin-slow"/>
+                <circle cx="140" cy="55" r="22" fill="#7c3aed"/>
+                <text x="140" y="59" text-anchor="middle" font-family="Vazirmatn" font-size="10.5" font-weight="800" fill="#fff">AI Core</text>
+
+                <rect x="205" y="42" width="62" height="26" rx="6" fill="#ede9fe"/>
+                <text x="236" y="59" text-anchor="middle" font-family="Vazirmatn" font-size="9.5" font-weight="700" fill="#5b21b6">داده خام</text>
+                <path d="M205 55 L 178 55" stroke="#7c3aed" stroke-width="2" class="flow-line"/>
+
+                <path d="M102 55 L 75 55" stroke="#7c3aed" stroke-width="2" class="flow-line"/>
+                <rect x="12" y="42" width="62" height="26" rx="6" fill="#dcfce7"/>
+                <text x="43" y="59" text-anchor="middle" font-family="Vazirmatn" font-size="9.5" font-weight="700" fill="#166534">داده تحلیل‌شده</text>
+              </svg>
+            </div>
+            <div class="chip-list">
+              <span class="chip">خلاصه‌سازی هوشمند</span>
+              <span class="chip">امتیازدهی به مشتریان</span>
+              <span class="chip">محاسبات مالی و فروش</span>
+              <span class="chip">پاسخ‌گویی هوشمند</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card step-3">
+          <div>
+            <span class="step-number">گام سوم • خروجی و اقدام</span>
+            <h3>ارسال به کانال دلخواه و نمایش در داشبورد</h3>
+            <p>
+              نتیجه نهایی دقیقاً به جایی که نیاز دارید ارسال می‌شود؛ از پیام فوری در تلگرام و اینستاگرام گرفته تا به‌روزرسانی داشبورد فروش ماهانه و رابط کاربری اختصاصی.
+            </p>
+          </div>
+          <div>
+            <div class="anim-box">
+              <svg viewBox="0 0 280 110" width="100%" height="110" style="direction:ltr;">
+                <rect x="170" y="33" width="95" height="44" rx="10" fill="#10b981"/>
+                <text x="217" y="59" text-anchor="middle" font-family="Vazirmatn" font-size="11" font-weight="800" fill="#fff">خروجی آماده اجرا</text>
+
+                <path d="M170 55 L 95 24" stroke="#10b981" stroke-width="2" class="flow-line"/>
+                <path d="M170 55 L 95 55" stroke="#10b981" stroke-width="2" class="flow-line"/>
+                <path d="M170 55 L 95 86" stroke="#10b981" stroke-width="2" class="flow-line"/>
+
+                <rect x="12" y="12" width="82" height="24" rx="6" fill="#dbeafe"/>
+                <text x="53" y="28" text-anchor="middle" font-family="Vazirmatn" font-size="10" font-weight="700" fill="#1e40af">تلگرام و اینستاگرام</text>
+
+                <rect x="12" y="43" width="82" height="24" rx="6" fill="#d1fae5"/>
+                <text x="53" y="59" text-anchor="middle" font-family="Vazirmatn" font-size="10" font-weight="700" fill="#065f46">داشبورد فروش</text>
+
+                <rect x="12" y="74" width="82" height="24" rx="6" fill="#fef3c7"/>
+                <text x="53" y="90" text-anchor="middle" font-family="Vazirmatn" font-size="10" font-weight="700" fill="#92400e">رابط کاربری (UI)</text>
+              </svg>
+            </div>
+            <div class="chip-list">
+              <span class="chip">گزارش در تلگرام</span>
+              <span class="chip">دایرکت اینستاگرام</span>
+              <span class="chip">داشبورد مدیریتی</span>
+              <span class="chip">ثبت خودکار در CRM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Practical Organizational Examples -->
+  <section id="scenarios">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">ایده‌های قابل پیاده‌سازی در سازمان</span>
+        <h2>نمونه‌های کاربردی که همین امروز می‌توانید در کسب‌وکار خود اجرا کنید</h2>
+        <p>
+          در ادامه، چند سناریوی واقعی و پربازده را مشاهده می‌کنید که برای شرکت‌های تجاری، خدماتی و تولیدی طراحی و پیاده‌سازی می‌شوند:
+        </p>
+      </div>
+
+      <div class="scenarios-wrapper">
+
+        <!-- Example 1 -->
+        <div class="scenario-card">
+          <div class="scenario-content">
+            <span class="scenario-badge badge-blue">سناریو اول • رشد فروش</span>
+            <h3>۱. اتوماسیون جامع فروش و داشبورد هوشمند فروش ماهانه</h3>
+            <p>
+              تمامی درخواست‌های مشتریان از سایت، تلفن، تلگرام و اینستاگرام به صورت خودکار تجمیع می‌شوند. سیستم نیاز مشتری را تشخیص می‌دهد، فاکتور یا پیشنهاد اولیه را آماده می‌کند، پیگیری‌های دوره‌ای را انجام می‌دهد و هم‌زمان آمار فروش ماهانه را در یک داشبورد گرافیکی زیبا نمایش می‌دهد.
+            </p>
+            <div class="mini-flow">
+              <div class="mini-flow-item">
+                <strong>ورودی اطلاعات</strong>
+                <span>فرم سایت، پیام‌های اینستاگرام و ثبت سفارش فروشندگان</span>
+              </div>
+              <div class="mini-flow-item">
+                <strong>پردازش هوشمند</strong>
+                <span>دسته‌بندی مشتریان، محاسبه سهم فروش و تشخیص فرصت‌ها</span>
+              </div>
+              <div class="mini-flow-item">
+                <strong>خروجی نهایی</strong>
+                <span>داشبورد فروش ماهانه + هشدار فوری در تلگرام مدیر فروش</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="anim-box">
+            <svg viewBox="0 0 380 205" role="img" aria-label="انیمیشن چرخه هوشمند فروش و گزارش‌دهی" style="direction:ltr;">
+              <defs>
+                <marker id="sc1-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M 0 1 L 8 5 L 0 9 z" fill="#10b981"/>
+                </marker>
+              </defs>
+              <rect x="6" y="6" width="368" height="193" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+              <text x="190" y="30" text-anchor="middle" font-family="Vazirmatn" font-size="11.5" font-weight="800" fill="#0f172a">چرخه هوشمند فروش و گزارش‌دهی لحظه‌ای</text>
+
+              <rect x="224" y="46" width="136" height="138" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+              <rect x="316" y="108" width="24" height="44" rx="5" fill="#93c5fd" class="float-slow"/>
+              <rect x="280" y="90" width="24" height="62" rx="5" fill="#60a5fa" class="float-delay"/>
+              <rect x="244" y="68" width="24" height="84" rx="5" fill="#2563eb" class="float-slow"/>
+              <text x="292" y="172" text-anchor="middle" font-family="Vazirmatn" font-size="9.5" font-weight="700" fill="#475569">داشبورد فروش ماهانه</text>
+
+              <path d="M 220 115 L 176 115" stroke="#10b981" stroke-width="2.2" class="flow-line" marker-end="url(#sc1-arrow)"/>
+              <circle r="3.5" fill="#10b981">
+                <animateMotion dur="1.6s" repeatCount="indefinite" path="M 220 115 L 176 115"/>
+              </circle>
+
+              <rect x="18" y="60" width="152" height="110" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+              <circle cx="152" cy="82" r="6" fill="#2563eb"/>
+              <text x="86" y="86" text-anchor="middle" font-family="Vazirmatn" font-size="10.5" font-weight="800" fill="#1e3a8a">گزارش فوری در تلگرام</text>
+              <line x1="30" y1="97" x2="158" y2="97" stroke="#dbeafe" stroke-width="1"/>
+              <text x="94" y="118" text-anchor="middle" font-family="Vazirmatn" font-size="9.5" font-weight="600" fill="#334155">فروش امروز: ۴۸۵ میلیون</text>
+              <text x="94" y="140" text-anchor="middle" font-family="Vazirmatn" font-size="9.5" font-weight="800" fill="#059669">رشد ماهانه: ۲۴٪+</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Example 2 -->
+        <div class="scenario-card">
+          <div class="scenario-content">
+            <span class="scenario-badge badge-purple">سناریو دوم • هوش سازمانی</span>
+            <h3>۲. دستیار هوشمند اطلاعات سازمانی و پاسخ‌گویی به مدیران و کارکنان</h3>
+            <p>
+              دیگر نیازی نیست برای پیدا کردن یک گزارش، موجودی انبار، وضعیت قراردادها یا دستورالعمل‌های داخلی ساعت‌ها در فایل‌ها و نرم‌افزارهای مختلف جستجو کنید. مدیران و کارمندان می‌توانند سؤال خود را به زبان ساده در تلگرام یا یک رابط کاربری اختصاصی بپرسند و پاسخ دقیق را در چند ثانیه دریافت کنند.
+            </p>
+            <div class="mini-flow">
+              <div class="mini-flow-item">
+                <strong>ورودی اطلاعات</strong>
+                <span>اسناد داخلی، اکسل‌ها، نرم‌افزار حسابداری و سوابق مکاتبات</span>
+              </div>
+              <div class="mini-flow-item">
+                <strong>پردازش هوشمند</strong>
+                <span>جستجوی معنایی با هوش مصنوعی و استخراج پاسخ دقیق</span>
+              </div>
+              <div class="mini-flow-item">
+                <strong>خروجی نهایی</strong>
+                <span>پاسخ فوری در پنل کاربری اختصاصی یا پیام‌رسان سازمانی</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="anim-box">
+            <svg viewBox="0 0 380 205" role="img" aria-label="انیمیشن دستیار هوشمند اطلاعات سازمانی" style="direction:ltr;">
+              <defs>
+                <marker id="sc2-arrow-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M 0 1 L 8 5 L 0 9 z" fill="#7c3aed"/>
+                </marker>
+                <marker id="sc2-arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M 0 1 L 8 5 L 0 9 z" fill="#10b981"/>
+                </marker>
+              </defs>
+              <rect x="6" y="6" width="368" height="193" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+              <rect x="74" y="20" width="286" height="36" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+              <text x="217" y="42" text-anchor="middle" font-family="Vazirmatn" font-size="10" font-weight="700" fill="#0f172a">پرسش مدیر: موجودی کالای A و فروش هفته چقدر است؟</text>
+
+              <line x1="190" y1="58" x2="190" y2="83" stroke="#7c3aed" stroke-width="2" class="flow-line" marker-end="url(#sc2-arrow-purple)"/>
+              <circle r="3" fill="#7c3aed">
+                <animateMotion dur="1.4s" repeatCount="indefinite" path="M 190 58 L 190 83"/>
+              </circle>
+
+              <rect x="110" y="88" width="160" height="30" rx="15" fill="#7c3aed"/>
+              <text x="190" y="107" text-anchor="middle" font-family="Vazirmatn" font-size="10" font-weight="800" fill="#ffffff">تحلیل اسناد و نرم‌افزارها</text>
+
+              <line x1="190" y1="120" x2="190" y2="145" stroke="#10b981" stroke-width="2" class="flow-line" marker-end="url(#sc2-arrow-green)"/>
+              <circle r="3" fill="#10b981">
+                <animateMotion dur="1.4s" begin="0.7s" repeatCount="indefinite" path="M 190 120 L 190 145"/>
+              </circle>
+
+              <rect x="20" y="150" width="305" height="36" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+              <text x="172" y="172" text-anchor="middle" font-family="Vazirmatn" font-size="10" font-weight="800" fill="#065f46">پاسخ دقیق: موجودی ۳۴۰ عدد | فروش هفته ۱.۲ میلیارد تومان</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Example 3 -->
+        <div class="scenario-card">
+          <div class="scenario-content">
+            <span class="scenario-badge badge-emerald">سناریو سوم • رصد بازار و شبکه‌ها</span>
+            <h3>۳. پایش هوشمند وب، رقبا و مدیریت یکپارچه شبکه‌های اجتماعی</h3>
+            <p>
+              سیستم به صورت شبانه‌روزی وب‌سایت‌های خبری، قیمت رقبا، نظرات کاربران در اینستاگرام و تلگرام را رصد می‌کند. اطلاعات مهم خلاصه و تحلیل می‌شوند و در قالب بولتن روزانه یا پاسخ‌های هوشمند در شبکه‌های اجتماعی منتشر می‌گردند.
+            </p>
+            <div class="mini-flow">
+              <div class="mini-flow-item">
+                <strong>ورودی اطلاعات</strong>
+                <span>سایت‌های خبری، صفحات رقبا، کامنت‌ها و دایرکت‌های اینستاگرام</span>
+              </div>
+              <div class="mini-flow-item">
+                <strong>پردازش هوشمند</strong>
+                <span>تحلیل احساسات، استخراج تغییرات قیمت و تولید محتوای پاسخ</span>
+              </div>
+              <div class="mini-flow-item">
+                <strong>خروجی نهایی</strong>
+                <span>ارسال بولتن به تلگرام + پاسخ‌گویی خودکار در اینستاگرام</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="anim-box">
+            <svg viewBox="0 0 380 205" role="img" aria-label="انیمیشن پایش هوشمند وب و شبکه‌های اجتماعی" style="direction:ltr;">
+              <defs>
+                <marker id="sc3-arrow-pink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M 0 1 L 8 5 L 0 9 z" fill="#db2777"/>
+                </marker>
+                <marker id="sc3-arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M 0 1 L 8 5 L 0 9 z" fill="#2563eb"/>
+                </marker>
+              </defs>
+              <rect x="6" y="6" width="368" height="193" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+              <circle cx="292" cy="102" r="56" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5 4" class="spin-slow"/>
+              <circle cx="292" cy="102" r="36" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+              <text x="292" y="98" text-anchor="middle" font-family="Vazirmatn" font-size="10" font-weight="800" fill="#065f46">رصد هوشمند</text>
+              <text x="292" y="113" text-anchor="middle" font-family="Vazirmatn" font-size="9.5" font-weight="700" fill="#047857">وب و شبکه‌ها</text>
+
+              <path d="M 234 92 C 206 92, 206 64, 178 64" fill="none" stroke="#db2777" stroke-width="2" class="flow-line" marker-end="url(#sc3-arrow-pink)"/>
+              <path d="M 234 112 C 206 112, 206 140, 178 140" fill="none" stroke="#2563eb" stroke-width="2" class="flow-line" marker-end="url(#sc3-arrow-blue)"/>
+
+              <circle r="3.2" fill="#db2777">
+                <animateMotion dur="1.8s" repeatCount="indefinite" path="M 234 92 C 206 92, 206 64, 178 64"/>
+              </circle>
+              <circle r="3.2" fill="#2563eb">
+                <animateMotion dur="1.8s" begin="0.5s" repeatCount="indefinite" path="M 234 112 C 206 112, 206 140, 178 140"/>
+              </circle>
+
+              <g class="float-slow">
+                <rect x="18" y="40" width="154" height="48" rx="11" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="1.4"/>
+                <text x="95" y="68" text-anchor="middle" font-family="Vazirmatn" font-size="10.5" font-weight="800" fill="#9d174d">پاسخ خودکار اینستاگرام</text>
+              </g>
+
+              <g class="float-delay">
+                <rect x="18" y="116" width="154" height="48" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+                <text x="95" y="144" text-anchor="middle" font-family="Vazirmatn" font-size="10.5" font-weight="800" fill="#1e40af">بولتن خبری در تلگرام</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Separate Dashboards Showcase -->
+  <section id="dashboard">
+    <div class="container">
+      <div class="dashboard-section">
+        <div class="section-head">
+          <span class="section-tag" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8;">نمونه خروجی‌های گرافیکی و مدیریتی</span>
+          <h2>رابط کاربری اختصاصی و داشبوردهای مدیریتی برای تصمیم‌گیری دقیق</h2>
+          <p>
+            علاوه بر ارسال گزارش در تلگرام و اینستاگرام، برای هر بخش از سازمان شما یک داشبورد اختصاصی و زنده طراحی می‌شود. در ادامه سه نمونه کاربردی را به صورت مجزا مشاهده می‌کنید:
+          </p>
+        </div>
+
+        <div class="dashboards-stack">
+
+          <!-- Dashboard 1 -->
+          <div class="dashboard-panel panel-blue">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="panel-num">۱</span>
+                <div>
+                  <h3>داشبورد فروش ماهانه و عملکرد تیم فروش</h3>
+                  <small>تجمیع خودکار سفارش‌های سایت، شبکه‌های اجتماعی و نرم‌افزار حسابداری</small>
+                </div>
+              </div>
+              <span class="panel-badge"><span class="pulse-dot"></span> نمونه داشبورد فروش</span>
+            </div>
+
+            <div class="dash-grid">
+              <div class="kpi-widget">
+                <div class="kpi-top">
+                  <span>فروش کل ماه جاری</span>
+                  <span class="kpi-trend">+۲۸٪ رشد</span>
+                </div>
+                <div class="kpi-value">۴,۸۵۰,۰۰۰,۰۰۰ تومان</div>
+                <div class="kpi-sub">به‌روزرسانی خودکار از نرم‌افزار فروش و سایت</div>
+              </div>
+
+              <div class="kpi-widget">
+                <div class="kpi-top">
+                  <span>سرنخ‌های جدید دریافت‌شده</span>
+                  <span class="kpi-trend">+۴۲٪ نسبت به ماه قبل</span>
+                </div>
+                <div class="kpi-value">۱,۲۴۰ مشتری بالقوه</div>
+                <div class="kpi-sub">تجمیع‌شده از اینستاگرام، تلگرام و فرم وب</div>
+              </div>
+
+              <div class="kpi-widget">
+                <div class="kpi-top">
+                  <span>زمان صرفه‌جویی‌شده تیم</span>
+                  <span class="kpi-trend">بدون خطای انسانی</span>
+                </div>
+                <div class="kpi-value">۳۲۰ ساعت در ماه</div>
+                <div class="kpi-sub">انجام خودکار ثبت سند، پیگیری و گزارش‌دهی</div>
+              </div>
+            </div>
+
+            <div class="dash-visual-row">
+              <div class="chart-widget">
+                <div class="widget-caption">
+                  <span>نمودار عملکرد ۶ ماهه فروش (میلیارد تومان)</span>
+                  <span style="font-size:0.78rem; color:#38bdf8;">گزارش لحظه‌ای</span>
+                </div>
+                <div class="bars-container">
+                  <div class="bar-col"><div class="bar-fill fill-blue" style="height: 48%;"></div><span class="bar-label">فروردین</span></div>
+                  <div class="bar-col"><div class="bar-fill fill-blue" style="height: 58%;"></div><span class="bar-label">اردیبهشت</span></div>
+                  <div class="bar-col"><div class="bar-fill fill-blue" style="height: 54%;"></div><span class="bar-label">خرداد</span></div>
+                  <div class="bar-col"><div class="bar-fill fill-blue" style="height: 72%;"></div><span class="bar-label">تیر</span></div>
+                  <div class="bar-col"><div class="bar-fill fill-blue" style="height: 84%;"></div><span class="bar-label">مرداد</span></div>
+                  <div class="bar-col"><div class="bar-fill fill-blue" style="height: 96%;"></div><span class="bar-label">شهریور</span></div>
+                </div>
+              </div>
+
+              <div class="live-feed-widget">
+                <div class="widget-caption">
+                  <span>رویدادهای خودکار بخش فروش</span>
+                  <span class="pulse-dot"></span>
+                </div>
+                <div>
+                  <div class="feed-item">
+                    <span class="feed-dot" style="background:#10b981;"></span>
+                    <div>
+                      <strong>سفارش جدید از وب‌سایت ثبت شد</strong>
+                      <div style="color:#94a3b8; font-size:0.78rem;">پیش‌فاکتور صادر و به تلگرام کارشناس فروش ارسال شد.</div>
+                    </div>
+                  </div>
+                  <div class="feed-item">
+                    <span class="feed-dot" style="background:#38bdf8;"></span>
+                    <div>
+                      <strong>تحلیل پیام‌های دایرکت اینستاگرام</strong>
+                      <div style="color:#94a3b8; font-size:0.78rem;">۱۸ درخواست استعلام قیمت دسته‌بندی و پاسخ داده شد.</div>
+                    </div>
+                  </div>
+                  <div class="feed-item">
+                    <span class="feed-dot" style="background:#a78bfa;"></span>
+                    <div>
+                      <strong>گزارش تجمیعی پایان روز آماده شد</strong>
+                      <div style="color:#94a3b8; font-size:0.78rem;">خلاصه عملکرد فروش در داشبورد مدیریت به‌روز شد.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard 2 -->
+          <div class="dashboard-panel panel-emerald">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="panel-num">۲</span>
+                <div>
+                  <h3>داشبورد پشتیبانی و مدیریت ارتباط با مشتریان</h3>
+                  <small>پاسخ‌گویی ۲۴ ساعته در تلگرام و اینستاگرام و پایش رضایت مشتریان</small>
+                </div>
+              </div>
+              <span class="panel-badge"><span class="pulse-dot"></span> نمونه داشبورد پشتیبانی</span>
+            </div>
+
+            <div class="dash-grid">
+              <div class="kpi-widget">
+                <div class="kpi-top">
+                  <span>میانگین زمان پاسخ‌گویی</span>
+                  <span class="kpi-trend">۹۴٪ سریع‌تر</span>
+                </div>
+                <div class="kpi-value">زیر ۱۵ ثانیه</div>
+                <div class="kpi-sub">پاسخ‌گویی هوشمند در تلگرام، اینستاگرام و سایت</div>
+              </div>
+
+              <div class="kpi-widget">
+                <div class="kpi-top">
+                  <span>نرخ رضایت مشتریان</span>
+                  <span class="kpi-trend">+۱۹٪ بهبود</span>
+                </div>
+                <div class="kpi-value">۹۶.۴ درصد</div>
+                <div class="kpi-sub">تحلیل خودکار بازخوردها و نظرات مشتریان</div>
+              </div>
+
+              <div class="kpi-widget">
+                <div class="kpi-top">
+                  <span>تیکت‌های حل‌شده خودکار</span>
+                  <span class="kpi-trend">بدون دخالت انسانی</span>
+                </div>
+                <div class="kpi-value">۷۸ درصد درخواست‌ها</div>
+                <div class="kpi-sub">ارجاع هوشمند موارد تخصصی به کارشناس مربوطه</div>
+              </div>
+            </div>
+
+            <div class="dash-visual-row">
+              <div class="chart-widget">
+                <div class="widget-caption">
+                  <span>روند افزایش سرعت پاسخ‌گویی و رضایت مشتریان</span>
+                  <span style="font-size:0.78rem; color:#34d399;">گزارش لحظه‌ای</span>
+                </div>
+                <div class="bars-container">
+                  <div class="bar-col"><div class="bar-fill fill-emerald" style="height: 52%;"></div><span class="bar-label">فروردین</span></div>
+                  <div class="bar-col"><div class="bar-fill fill-emerald" style="height: 61%;"></div><span class="bar-label">اردیبهشت</span></div>
+                  <div class="bar-col"><div class="bar-fill fill-emerald" style="height: 69%;"></div><span class="bar-label">خرداد</span></div>
+                  <div class="bar-col"><div class="bar-fill fill-emerald" style="height: 78%;"></div><span class="bar-label">تیر</span></div>
+                  <div class="bar-col"><div class="bar-fill fill-emerald" style="height: 88%;"></div><span class="bar-label">مرداد</span></div>
+                  <div class="bar-col"><div class="bar-fill fill-emerald" style="height: 95%;"></div><span class="bar-label">شهریور</span></div>
+                </div>
+              </div>
+
+              <div class="live-feed-widget">
+                <div class="widget-caption">
+                  <span>رویدادهای خودکار بخش پشتیبانی</span>
+                  <span class="pulse-dot"></span>
+                </div>
+                <div>
+                  <div class="feed-item">
+                    <span class="feed-dot" style="background:#10b981;"></span>
+                    <div>
+                      <strong>استعلام وضعیت سفارش در تلگرام</strong>
+                      <div style="color:#94a3b8; font-size:0.78rem;">اطلاعات از انبار خوانده شد و کد رهگیری ارسال گردید.</div>
+                    </div>
+                  </div>
+                  <div class="feed-item">
+                    <span class="feed-dot" style="background:#38bdf8;"></span>
+                    <div>
+                      <strong>تشخیص نارضایتی احتمالی مشتری</strong>
+                      <div style="color:#94a3b8; font-size:0.78rem;">هشدار فوری برای مدیر پشتیبانی جهت پیگیری ویژه ارسال شد.</div>
+                    </div>
+                  </div>
+                  <div class="feed-item">
+                    <span class="feed-dot" style="background:#a78bfa;"></span>
+                    <div>
+                      <strong>به‌روزرسانی پایگاه دانش مشتریان</strong>
+                      <div style="color:#94a3b8; font-size:0.78rem;">سؤالات پرتکرار هفته دسته‌بندی و به سیستم اضافه شد.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard 3 -->
+          <div class="dashboard-panel panel-purple">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="panel-num">۳</span>
+                <div>
+                  <h3>داشبورد پایش اطلاعات سازمان و دستیار مدیریتی</h3>
+                  <small>یکپارچه‌سازی اسناد، موجودی انبار، رصد قیمت رقبا و گزارش‌های روزانه مدیران</small>
+                </div>
+              </div>
+              <span class="panel-badge"><span class="pulse-dot"></span> نمونه داشبورد عملیات و هوش سازمانی</span>
+            </div>
+
+            <div class="dash-grid">
+              <div class="kpi-widget">
+                <div class="kpi-top">
+                  <span>اسناد و گزارش‌های پردازش‌شده</span>
+                  <span class="kpi-trend">۱۰۰٪ دقیق</span>
+                </div>
+                <div class="kpi-value">۱۴,۶۰۰ سند ماهانه</div>
+                <div class="kpi-sub">استخراج و تطبیق خودکار داده‌ها بین نرم‌افزارها</div>
+              </div>
+
+              <div class="kpi-widget">
+                <div class="kpi-top">
+                  <span>منابع داده متصل به سیستم</span>
+                  <span class="kpi-trend">یکپارچه‌سازی کامل</span>
+                </div>
+                <div class="kpi-value">۸ سامانه و کانال فعال</div>
+                <div class="kpi-sub">وب‌سایت، شبکه‌های اجتماعی، اکسل و نرم‌افزار داخلی</div>
+              </div>
+
+              <div class="kpi-widget">
+                <div class="kpi-top">
+                  <span>گزارش‌های مدیریتی ارسالی</span>
+                  <span class="kpi-trend">ساعت ۸ صبح هر روز</span>
+                </div>
+                <div class="kpi-value">بدون تأخیر و خودکار</div>
+                <div class="kpi-sub">ارسال مستقیم به تلگرام مدیران ارشد</div>
+              </div>
+            </div>
+
+            <div class="dash-visual-row">
+              <div class="chart-widget">
+                <div class="widget-caption">
+                  <span>شاخص بهره‌وری و یکپارچگی داده‌های سازمانی</span>
+                  <span style="font-size:0.78rem; color:#c4b5fd;">گزارش لحظه‌ای</span>
+                </div>
+                <div class="bars-container">
+                  <div class="bar-col"><div class="bar-fill fill-purple" style="height: 40%;"></div><span class="bar-label">فروردین</span></div>
+                  <div class="bar-col"><div class="bar-fill fill-purple" style="height: 55%;"></div><span class="bar-label">اردیبهشت</span></div>
+                  <div class="bar-col"><div class="bar-fill fill-purple" style="height: 68%;"></div><span class="bar-label">خرداد</span></div>
+                  <div class="bar-col"><div class="bar-fill fill-purple" style="height: 76%;"></div><span class="bar-label">تیر</span></div>
+                  <div class="bar-col"><div class="bar-fill fill-purple" style="height: 89%;"></div><span class="bar-label">مرداد</span></div>
+                  <div class="bar-col"><div class="bar-fill fill-purple" style="height: 98%;"></div><span class="bar-label">شهریور</span></div>
+                </div>
+              </div>
+
+              <div class="live-feed-widget">
+                <div class="widget-caption">
+                  <span>رویدادهای خودکار هوش سازمانی</span>
+                  <span class="pulse-dot"></span>
+                </div>
+                <div>
+                  <div class="feed-item">
+                    <span class="feed-dot" style="background:#10b981;"></span>
+                    <div>
+                      <strong>همگام‌سازی موجودی انبار و سایت</strong>
+                      <div style="color:#94a3b8; font-size:0.78rem;">تغییرات موجودی در کمتر از ۱ دقیقه اعمال شد.</div>
+                    </div>
+                  </div>
+                  <div class="feed-item">
+                    <span class="feed-dot" style="background:#38bdf8;"></span>
+                    <div>
+                      <strong>پایش تغییرات قیمت رقبا در وب</strong>
+                      <div style="color:#94a3b8; font-size:0.78rem;">جدول مقایسه‌ای در داشبورد مدیریت به‌روزرسانی شد.</div>
+                    </div>
+                  </div>
+                  <div class="feed-item">
+                    <span class="feed-dot" style="background:#a78bfa;"></span>
+                    <div>
+                      <strong>پاسخ به پرسش مدیرعامل در دستیار هوشمند</strong>
+                      <div style="color:#94a3b8; font-size:0.78rem;">گزارش تراز فروش هفتگی در ۴ ثانیه استخراج شد.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Organizational Benefits Widgets (Debugged: Title Beside Logo) -->
+  <section id="benefits">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">ارزش آفرینی برای کسب‌وکار</span>
+        <h2>چرا شرکت‌های پیشرو به سمت اتوماسیون هوشمند حرکت می‌کنند؟</h2>
+      </div>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-header">
+            <div class="benefit-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h4>عملکرد ۲۴ ساعته بدون توقف</h4>
+          </div>
+          <p>سیستم‌های هوشمند در تمام ساعات شبانه‌روز و روزهای تعطیل فعال هستند و هیچ مشتری یا فرصتی از دست نمی‌رود.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-header">
+            <div class="benefit-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h4>حذف خطای انسانی</h4>
+          </div>
+          <p>انتقال داده‌ها بین نرم‌افزارها، محاسبات و ثبت گزارش‌ها با دقت ۱۰۰ درصد و مطابق استانداردهای تعریف‌شده انجام می‌شود.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-header">
+            <div class="benefit-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            </div>
+            <h4>یکپارچگی با ابزارهای فعلی</h4>
+          </div>
+          <p>نیازی به کنار گذاشتن نرم‌افزارهای فعلی سازمان نیست؛ سیستم جدید به ابزارهای موجود شما متصل می‌شود.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-header">
+            <div class="benefit-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h4>تصمیم‌گیری مبتنی بر داده</h4>
+          </div>
+          <p>مدیران به جای حدس و گمان، در هر لحظه به آمار شفاف فروش، عملکرد تیم‌ها و شاخص‌های کلیدی دسترسی دارند.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final Call To Action Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="final-cta">
+        <h2>آماده‌اید فرآیندهای سازمان خود را هوشمند کنید؟</h2>
+        <p>
+          هر سازمان ساختار و نیازهای منحصربه‌فرد خود را دارد. برای بررسی فرآیندهای فعلی کسب‌وکار شما و ارائه راهکارهای اختصاصی اتوماسیون و هوش مصنوعی، همین حالا در ارتباط باشید.
+        </p>
+
+        <div class="contact-widgets">
+          <a href="https://t.me/automation_nava" target="_blank" rel="noopener" class="contact-card">
+            <div class="contact-card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </div>
+            <div class="contact-info">
+              <small>ارتباط مستقیم در تلگرام</small>
+              <strong>t.me/automation_nava</strong>
+            </div>
+          </a>
+
+          <a href="tel:09044851882" class="contact-card">
+            <div class="contact-card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="contact-info">
+              <small>مشاوره تلفنی و هماهنگی جلسه</small>
+              <strong>09044851882</strong>
+            </div>
+          </a>
+        </div>
+
+        <div style="font-size: 0.92rem; opacity: 0.92; font-weight: 600;">
+          طراحی و پیاده‌سازی راهکارهای هوشمندسازی سازمانی • مصطفی نوائیان
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      تمامی حقوق این سند معرفی متعلق به <strong>مصطفی نوائیان</strong> است • معماری اتوماسیون هوشمند و هوش مصنوعی سازمانی
+    </div>
+  </footer>
+
+</body>
+</html>
